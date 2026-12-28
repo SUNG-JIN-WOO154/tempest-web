@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tempest Web</title>
+<meta name="description" content="Tempest Web, studio web indépendant : création de sites pour entreprises, restaurants, boutiques et portfolios. Devis par WhatsApp ou email.">
+<meta property="og:title" content="Tempest Web">
+<meta property="og:description" content="Des expériences web au-delà de vos attentes. Studio indépendant de création de sites.">
+<meta property="og:type" content="website">
+<meta name="claude:search" content="Site bilingue français et anglais du studio web Tempest Web. Présente les services, le projet IMARA Global Logistics, les étapes, le paiement et le contact. Style sombre bleu avec lignes animées et un petit robot.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Plan : nav fixe, hero, à propos, services, projet, parcours, outils, paiement, contact ; robot dans la marge droite */
+:root{color-scheme:dark;--bg:#080B12;--navy:#0B1220;--blue:#2563EB;--cyan:#38BDF8;--fg:#F8FAFC;--mute:#94A3B8;--gold:#E8C170;--line:#94a3b826;--glass:#0f192ccc;
+--d:'Space Grotesk',system-ui,sans-serif;--b:'Inter',system-ui,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 var(--b);overflow-x:hidden}
+*,*::before,*::after{box-sizing:border-box}
+a{color:inherit}
+h1,h2,h3{font-family:var(--d);line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.3rem,7.5vw,4.6rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.8rem,5vw,3rem);letter-spacing:-.01em}
+h3{font-size:1.15rem}
+p{margin:0}
+.wrap{max-width:1100px;margin:auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.grad{background:linear-gradient(100deg,var(--cyan),var(--blue) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mute);max-width:60ch;margin-top:14px}
+#rain{position:fixed;inset:0;width:100%;height:100%;opacity:.11;pointer-events:none;z-index:-1}
+
+#top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#080b12cc;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+#top .wrap{display:flex;align-items:center;gap:12px;height:72px;transition:height .25s}
+#top.small .wrap{height:56px}
+.logo{font:700 1.05rem var(--d);letter-spacing:.08em;text-decoration:none;margin-right:auto;white-space:nowrap}.logo b{color:var(--cyan)}
+#menu{display:flex;gap:20px}
+#menu a{text-decoration:none;color:var(--mute);font-size:.92rem;padding:6px 0;border-bottom:2px solid transparent}
+#menu a.on,#menu a:hover{color:var(--fg);border-color:var(--cyan)}
+.chip{background:none;border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:7px 11px;font:600 .8rem var(--b);cursor:pointer}
+#burger,#mini{display:none}
+@media(max-width:860px){#burger,#mini{display:block}
+#menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:4px;background:var(--navy);padding:12px 22px 20px;border-bottom:1px solid var(--line)}
+#menu.open{display:flex}}
+
+.btn{position:relative;overflow:hidden;display:inline-flex;justify-content:center;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:13px 22px;font:600 .95rem var(--b);color:var(--fg);background:var(--glass);text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--cyan)}
+.btn.pri{background:linear-gradient(120deg,var(--blue),#1d4ed8);border-color:#60a5fa66;box-shadow:0 10px 28px -12px var(--blue)}
+.btn.pri::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff40 50%,transparent 65%);transform:translateX(-120%);transition:transform .6s}
+.btn.pri:hover::after{transform:translateX(120%)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+
+.hero{position:relative;overflow:hidden;padding-block:72px 64px;isolation:isolate}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero .wrap>*{min-width:0}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero{padding-block:44px}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/44px 44px;-webkit-mask:radial-gradient(70% 70% at 60% 40%,#000,transparent);mask:radial-gradient(70% 70% at 60% 40%,#000,transparent)}
+.orb{position:absolute;z-index:-1;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,#2563eb40,transparent 68%);top:-60px;right:-80px;animation:drift 14s ease-in-out infinite alternate}
+.orb.two{top:auto;right:auto;bottom:-160px;left:-120px;background:radial-gradient(circle,#38bdf826,transparent 68%);animation-delay:-7s}
+@keyframes drift{to{translate:-60px 40px}}
+.kicker{font:700 .9rem var(--d);letter-spacing:.35em;color:var(--cyan);margin-bottom:16px}
+.hero .row{margin-top:30px}
+.intro>*{animation:rise .8s both}.intro>:nth-child(2){animation-delay:.12s}.intro>:nth-child(3){animation-delay:.24s}.intro>:nth-child(4){animation-delay:.36s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+.stage{position:relative;aspect-ratio:1;max-width:420px;width:100%;margin:auto}
+.stage svg{width:100%;height:100%;overflow:visible}
+.ring{fill:none;stroke:var(--cyan);stroke-width:1;stroke-dasharray:60 240;animation:dash 7s linear infinite}
+.ring.b{stroke:var(--blue);animation-duration:11s;animation-direction:reverse}.ring.c{stroke:var(--gold);stroke-dasharray:14 400;animation-duration:9s}
+@keyframes dash{to{stroke-dashoffset:-600}}
+.float{animation:bob 6s ease-in-out infinite alternate}.float.l{animation-delay:-3s}
+@keyframes bob{to{transform:translateY(-10px)}}
+
+.streak{height:1px;background:var(--line);position:relative;overflow:hidden}
+.streak::before,.streak::after{content:"";position:absolute;top:0;height:1px;width:220px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);animation:run 6s linear infinite}
+.streak::after{background:linear-gradient(90deg,transparent,var(--gold),transparent);width:110px;animation-duration:9s;animation-direction:reverse}
+@keyframes run{from{left:-240px}to{left:100%}}
+section{padding-block:80px;position:relative}
+.head{margin-bottom:38px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+.card{min-width:0;position:relative;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 20px 40px -28px #000;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-5px);border-color:#38bdf866}
+.card::before{content:"";position:absolute;left:24px;top:-1px;height:1px;width:36px;background:var(--cyan);transition:width .35s}
+.card:hover::before{width:calc(100% - 48px)}
+.card p{color:var(--mute);font-size:.93rem;margin-top:8px}
+.ico{width:42px;height:42px;fill:none;stroke:var(--cyan);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:16px;transition:transform .3s}
+.card:hover .ico{transform:rotate(-6deg) scale(1.1)}
+
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:44px;align-items:start}
+.values{list-style:none;margin:0;padding:0}
+.values li{padding:16px 0 16px 26px;border-bottom:1px solid var(--line);position:relative;color:var(--mute)}
+.values li::before{content:"";position:absolute;left:0;top:28px;width:12px;height:2px;background:var(--cyan)}
+.values b{display:block;color:var(--fg);font-family:var(--d)}
+
+.project{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));border-radius:20px;overflow:hidden;border:1px solid transparent;background:linear-gradient(var(--navy),var(--navy)) padding-box,conic-gradient(from var(--a),#94a3b830 60%,var(--cyan),var(--gold),#94a3b830) border-box;animation:spin 8s linear infinite}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.preview{overflow:hidden;min-width:0;position:relative}
+.preview svg{display:block;width:100%;height:100%;transition:transform .7s}
+.project:hover .preview svg{transform:scale(1.06)}
+.preview span{position:absolute;left:12px;bottom:12px;background:#080b12dd;border-radius:6px;padding:3px 9px;font-size:.72rem;color:var(--mute)}
+.info{padding:32px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.info small{color:var(--gold);font-weight:600}
+.info p{color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tags i{font-style:normal;font-size:.8rem;border:1px solid var(--line);border-radius:30px;padding:4px 12px}
+.next{margin-top:18px;border:1px dashed #38bdf855;border-radius:16px;padding:24px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+.ideas{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-top:18px}
+.ideas article{flex:0 0 min(78%,300px);scroll-snap-align:start;min-width:0}
+.ideas svg{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.ideas h3{font-size:.95rem;margin-top:10px}.ideas p{font-size:.85rem;color:var(--mute)}
+
+.timeline{list-style:none;margin:0;padding:0 0 0 40px;position:relative;max-width:640px}
+.timeline::before,#fill{content:"";position:absolute;left:11px;top:0;width:2px;height:100%;background:var(--line)}
+#fill{background:linear-gradient(var(--cyan),var(--blue));height:0}
+.timeline li{position:relative;padding-bottom:34px;color:var(--mute);transition:color .3s}
+.timeline li::before{content:"";position:absolute;left:-35px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--mute);transition:.3s}
+.timeline li.lit::before{border-color:var(--cyan);background:var(--blue);box-shadow:0 0 0 5px #2563eb33}
+.timeline b{display:block;color:var(--fg);font:700 1.15rem var(--d)}
+.timeline em{font-style:normal;color:var(--cyan);margin-right:10px}
+
+.note{color:var(--mute);font-size:.9rem;margin-top:14px}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:40px}
+.contact>*{min-width:0}
+.coord{display:block;margin-top:22px;color:var(--mute);font-size:.85rem}
+.coord a,.coord strong{display:block;color:var(--fg);font:700 1.15rem var(--d);overflow-wrap:anywhere;user-select:all}
+form{display:flex;flex-direction:column;gap:6px}
+label{font-weight:600;font-size:.9rem}
+input,select,textarea{width:100%;font:16px var(--b);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan);outline:0;box-shadow:0 0 0 3px #38bdf833}
+#status{color:var(--gold);min-height:1.7em;font-size:.9rem}
+footer{border-top:1px solid var(--line);padding-block:40px;color:var(--mute);font-size:.9rem}
+footer nav{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}footer nav a{text-decoration:none}
+
+.in{animation:rise .7s both}
+#glow{position:fixed;left:0;top:0;width:360px;height:360px;margin:-180px;border-radius:50%;background:radial-gradient(circle,#38bdf814,transparent 65%);pointer-events:none;z-index:-1;display:none}
+@media(hover:hover) and (pointer:fine){#glow{display:block}}
+
+#bot{position:fixed;right:14px;top:90px;width:74px;z-index:15;display:none;transition:top .5s cubic-bezier(.3,.7,.3,1),opacity .5s;opacity:0}
+#bot.here{opacity:1}
+#bot button.body{background:none;border:0;padding:0;cursor:pointer;width:74px;animation:bob 3s ease-in-out infinite alternate}
+#bot .chip{display:block;margin:2px auto;padding:2px 8px;font-size:.7rem}
+#bubble{position:absolute;right:-6px;top:128px;width:92px;text-align:center;background:var(--navy);border:1px solid #38bdf855;border-radius:10px;padding:6px;font-size:.72rem;line-height:1.35}
+.eyes{transform-origin:50% 50%;transform-box:fill-box;animation:blink 4.5s infinite;transition:translate .4s}
+@keyframes blink{0%,94%,100%{scale:1 1}97%{scale:1 .1}}
+.arm{transition:transform .4s;transform-box:view-box}
+#armL{transform-origin:20px 62px}#armR{transform-origin:80px 62px}
+#bot[data-pose=point] #armL{transform:rotate(95deg)}
+#bot[data-pose=wave] #armR{animation:wave .7s ease-in-out 4 alternate}
+@keyframes wave{from{transform:rotate(-90deg)}to{transform:rotate(-140deg)}}
+#mini{background:none;border:0;padding:0;width:34px;height:34px;cursor:pointer}
+#mbubble{position:absolute;right:12px;top:calc(100% + 6px);max-width:240px;background:var(--navy);border:1px solid #38bdf855;border-radius:12px;padding:9px 12px;font-size:.82rem}
+/* le robot a sa propre marge, il ne recouvre rien */
+@media(min-width:861px){#bot.allowed{display:block}body.lane section,body.lane .hero,body.lane footer{padding-right:96px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head><body>
+
+<canvas id="rain" aria-hidden="true"></canvas><div id="glow" aria-hidden="true"></div>
+<header id="top"><div class="wrap">
+  <a class="logo" href="#home">TEMPEST <b>WEB</b></a>
+  <nav id="menu" aria-label="Navigation">
+    <a href="#home" data-en="Home">Accueil</a><a href="#about" data-en="About">À propos</a><a href="#services">Services</a><a href="#projects" data-en="Projects">Projets</a><a href="#process" data-en="Process">Étapes</a><a href="#contact">Contact</a>
+  </nav>
+  <button id="mini" type="button" aria-label="Robot Tempest"><svg viewBox="0 0 100 100" width="34" height="34"><use href="#head"/></svg></button>
+  <button class="chip" id="lang" type="button">EN</button>
+  <button class="chip" id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</div><p id="mbubble" hidden></p></header>
+
+<main>
+<div class="hero" id="home"><span class="orb"></span><span class="orb two"></span><div class="wrap">
+  <div class="intro">
+    <p class="kicker">TEMPEST WEB</p>
+    <h1 data-en="Building Digital Experiences <span class='grad'>Beyond Expectations.</span>">Des expériences web <span class="grad">au-delà de vos attentes.</span></h1>
+    <p class="lead" data-en="An independent digital studio that designs and builds websites for businesses, restaurants, shops and creators.">Un studio indépendant qui conçoit et développe des sites pour les entreprises, les restaurants, les boutiques et les créateurs.</p>
+    <div class="row"><a class="btn pri" href="#projects" data-en="Explore My Work">Voir mon travail</a><a class="btn" href="#contact" data-en="Let's Work Together">Travaillons ensemble</a></div>
+  </div>
+  <div class="stage" aria-hidden="true"><svg viewBox="0 0 400 400">
+    <circle class="ring" cx="200" cy="200" r="190"/><circle class="ring b" cx="200" cy="200" r="150"/><circle class="ring c" cx="200" cy="200" r="170"/>
+    <g class="float"><rect x="62" y="110" width="250" height="170" rx="14" fill="#0B1220" stroke="#38bdf855"/><circle cx="80" cy="126" r="4" fill="#38BDF8"/><circle cx="94" cy="126" r="4" fill="#2563EB"/><rect x="78" y="142" width="218" height="66" rx="8" fill="#2563EB"/><rect x="92" y="158" width="110" height="10" rx="5" fill="#F8FAFC"/><rect x="92" y="176" width="72" height="8" rx="4" fill="#bfdbfe"/><g fill="#16233d"><rect x="78" y="218" width="66" height="48" rx="7"/><rect x="154" y="218" width="66" height="48" rx="7"/><rect x="230" y="218" width="66" height="48" rx="7"/></g></g>
+    <g class="float l"><rect x="270" y="190" width="80" height="150" rx="16" fill="#080B12" stroke="#94A3B8" stroke-width="2"/><rect x="280" y="206" width="60" height="50" rx="8" fill="#38BDF8"/><g fill="#16233d"><rect x="280" y="264" width="60" height="16" rx="5"/><rect x="280" y="286" width="60" height="16" rx="5"/><rect x="280" y="308" width="60" height="16" rx="5"/></g></g>
+  </svg></div>
+</div></div>
+<div class="streak"></div>
+
+<section id="about"><div class="wrap about">
+  <div><h2 data-en="A studio that cares about the details">Un studio attentif à chaque détail</h2>
+  <p class="lead" data-en="Tempest Web turns an idea into a clear, modern website that represents you well. You talk directly with the person who builds it.">Tempest Web transforme une idée en un site clair et moderne qui vous représente bien. Vous parlez directement à la personne qui le crée.</p></div>
+  <ul class="values">
+    <li><b data-en="Creative vision">Vision créative</b><span data-en="A look chosen for your activity.">Un style choisi pour votre activité.</span></li>
+    <li><b data-en="Attention to detail">Souci du détail</b><span data-en="Spacing, colors and text are carefully set.">Espaces, couleurs et textes soignés.</span></li>
+    <li><b data-en="Modern development">Développement moderne</b><span data-en="Lightweight pages built with current web standards.">Des pages légères avec les standards actuels du web.</span></li>
+    <li><b data-en="Responsive design">Adapté à tous les écrans</b><span data-en="Phone, tablet and computer.">Téléphone, tablette et ordinateur.</span></li>
+    <li><b data-en="User experience">Expérience utilisateur</b><span data-en="Visitors find what they need quickly.">Vos visiteurs trouvent vite ce qu'ils cherchent.</span></li>
+  </ul>
+</div></section>
+<div class="streak"></div>
+
+<section id="services"><div class="wrap">
+  <div class="head"><h2 data-en="Services">Services</h2><p class="lead" data-en="Every website is paid work, priced by quote.">Chaque site est payant, au prix fixé sur devis.</p></div>
+  <div class="grid" id="cards"></div>
+</div></section>
+<div class="streak"></div>
+
+<section id="projects"><div class="wrap">
+  <div class="head"><h2 data-en="Featured project">Projet à la une</h2></div>
+  <article class="project">
+    <div class="preview"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration IMARA Global Logistics"><rect width="400" height="300" fill="#071A2E"/><text x="28" y="44" fill="#E8C170" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="16">IMARA</text><g fill="#94A3B8"><rect x="230" y="36" width="36" height="5"/><rect x="278" y="36" width="36" height="5"/><rect x="326" y="36" width="44" height="5"/></g><text x="28" y="106" fill="#F8FAFC" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="27">Moving Beyond</text><text x="28" y="138" fill="#F8FAFC" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="27">Boundaries.</text><rect x="28" y="156" width="104" height="28" rx="6" fill="#E8C170"/><path d="M0 248H400" stroke="#E8C170" stroke-width="2" stroke-dasharray="18 14"/><g fill="#2563EB"><rect x="180" y="190" width="120" height="44" rx="5"/><path d="M306 204h30l18 20v10h-48z"/></g><g fill="#F8FAFC"><circle cx="206" cy="240" r="10"/><circle cx="270" cy="240" r="10"/><circle cx="334" cy="240" r="10"/></g></svg><span data-en="Illustrated preview">Aperçu illustré</span></div>
+    <div class="info">
+      <small data-en="Corporate website · Road freight">Site d'entreprise · Transport routier</small>
+      <h3>IMARA Global Logistics</h3>
+      <p data-en="Website for a road freight company based in Dar es Salaam, with its services, routes and quote request.">Le site d'une entreprise de transport routier basée à Dar es Salaam, avec ses services, ses routes et la demande de devis.</p>
+      <div class="tags"><i>English</i><i>Français</i><i>Kiswahili</i></div>
+      <a class="btn pri" href="https://imara-global-logistics.vercel.app/" target="_blank" rel="noopener" data-en="Visit the live website">Visiter le site</a>
+    </div>
+  </article>
+  <div class="next"><p data-en="The next project could be yours.">Le prochain projet peut être le vôtre.</p><a class="btn" href="#contact" data-en="Start a project">Lancer un projet</a></div>
+  <h3 style="margin-top:44px" data-en="Ideas for your website">Des idées pour votre site</h3>
+  <p class="note" data-en="Drawn examples, not completed projects. Swipe to see more.">Exemples dessinés, pas des projets réalisés. Faites glisser pour voir la suite.</p>
+  <div class="ideas"><article><svg class="shot" viewBox="0 0 320 200" role="img" aria-label="Exemple : Site de présentation"><defs><linearGradient id="g0" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2ee6ff"/><stop offset="1" stop-color="#8b6bff"/></linearGradient></defs><rect x="0" y="0" width="320" height="200" rx="10" fill="#0c0f2b" opacity="1"/><rect x="0" y="0" width="320" height="22" rx="0" fill="#1b1f4a" opacity="1"/><circle cx="12" cy="11" r="3.5" fill="#ff4fa3"/><circle cx="24" cy="11" r="3.5" fill="#ffd23f"/><circle cx="36" cy="11" r="3.5" fill="#2ee6ff"/><rect x="12" y="32" width="296" height="82" rx="8" fill="url(#g0)" opacity="1"/><text x="28" y="68" font-size="20" font-weight="800" fill="#080a1f" text-anchor="start" font-family="Manrope,sans-serif">Votre entreprise</text><rect x="28" y="82" width="76" height="18" rx="5" fill="#080a1f" opacity="1"/><text x="66" y="95" font-size="10" font-weight="800" fill="#fff" text-anchor="middle" font-family="Manrope,sans-serif">Contact</text><rect x="12" y="124" width="94" height="62" rx="8" fill="#1b1f4a" opacity="1"/><circle cx="32" cy="142" r="9" fill="url(#g0)"/><rect x="22" y="162" width="66" height="6" rx="3" fill="#a9aede" opacity="0.6"/><rect x="22" y="174" width="46" height="6" rx="3" fill="#a9aede" opacity="0.35"/><rect x="113" y="124" width="94" height="62" rx="8" fill="#1b1f4a" opacity="1"/><circle cx="133" cy="142" r="9" fill="url(#g0)"/><rect x="123" y="162" width="66" height="6" rx="3" fill="#a9aede" opacity="0.6"/><rect x="123" y="174" width="46" height="6" rx="3" fill="#a9aede" opacity="0.35"/><rect x="214" y="124" width="94" height="62" rx="8" fill="#1b1f4a" opacity="1"/><circle cx="234" cy="142" r="9" fill="url(#g0)"/><rect x="224" y="162" width="66" height="6" rx="3" fill="#a9aede" opacity="0.6"/><rect x="224" y="174" width="46" height="6" rx="3" fill="#a9aede" opacity="0.35"/></svg><h3 data-en="Presentation site">Site de présentation</h3><p data-en="To present your activity, services and contacts.">Pour présenter votre activité, vos services et vos contacts.</p></article><article><svg class="shot" viewBox="0 0 320 200" role="img" aria-label="Exemple : Site à plusieurs pages"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8b6bff"/><stop offset="1" stop-color="#ff4fa3"/></linearGradient></defs><rect x="0" y="0" width="320" height="200" rx="10" fill="#0c0f2b" opacity="1"/><rect x="0" y="0" width="320" height="22" rx="0" fill="#1b1f4a" opacity="1"/><circle cx="12" cy="11" r="3.5" fill="#ff4fa3"/><circle cx="24" cy="11" r="3.5" fill="#ffd23f"/><circle cx="36" cy="11" r="3.5" fill="#2ee6ff"/><text x="16" y="39" font-size="10" font-weight="800" fill="#ffd23f" text-anchor="start" font-family="Manrope,sans-serif">Accueil</text><text x="92" y="39" font-size="10" font-weight="800" fill="#a9aede" text-anchor="start" font-family="Manrope,sans-serif">Services</text><text x="168" y="39" font-size="10" font-weight="800" fill="#a9aede" text-anchor="start" font-family="Manrope,sans-serif">Galerie</text><text x="244" y="39" font-size="10" font-weight="800" fill="#a9aede" text-anchor="start" font-family="Manrope,sans-serif">Contact</text><rect x="12" y="48" width="190" height="90" rx="8" fill="url(#g1)" opacity="1"/><rect x="210" y="48" width="98" height="42" rx="8" fill="#1b1f4a" opacity="1"/><rect x="210" y="96" width="98" height="42" rx="8" fill="url(#g1)" opacity="0.55"/><rect x="12" y="146" width="68" height="42" rx="6" fill="#1b1f4a" opacity="1"/><rect x="20" y="160" width="50" height="6" rx="3" fill="#a9aede" opacity="0.6"/><rect x="20" y="172" width="35" height="6" rx="3" fill="#a9aede" opacity="0.35"/><rect x="87" y="146" width="68" height="42" rx="6" fill="#1b1f4a" opacity="1"/><rect x="95" y="160" width="50" height="6" rx="3" fill="#a9aede" opacity="0.6"/><rect x="95" y="172" width="35" height="6" rx="3" fill="#a9aede" opacity="0.35"/><rect x="162" y="146" width="68" height="42" rx="6" fill="#1b1f4a" opacity="1"/><rect x="170" y="160" width="50" height="6" rx="3" fill="#a9aede" opacity="0.6"/><rect x="170" y="172" width="35" height="6" rx="3" fill="#a9aede" opacity="0.35"/><rect x="237" y="146" width="68" height="42" rx="6" fill="#1b1f4a" opacity="1"/><rect x="245" y="160" width="50" height="6" rx="3" fill="#a9aede" opacity="0.6"/><rect x="245" y="172" width="35" height="6" rx="3" fill="#a9aede" opacity="0.35"/></svg><h3 data-en="Multi-page site">Site à plusieurs pages</h3><p data-en="Home, services, gallery, contact and more.">Accueil, services, galerie, contact et plus encore.</p></article><article><svg class="shot" viewBox="0 0 320 200" role="img" aria-label="Exemple : Restaurant et café"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd23f"/><stop offset="1" stop-color="#ff4fa3"/></linearGradient></defs><rect x="0" y="0" width="320" height="200" rx="10" fill="#0c0f2b" opacity="1"/><rect x="0" y="0" width="320" height="22" rx="0" fill="#1b1f4a" opacity="1"/><circle cx="12" cy="11" r="3.5" fill="#ff4fa3"/><circle cx="24" cy="11" r="3.5" fill="#ffd23f"/><circle cx="36" cy="11" r="3.5" fill="#2ee6ff"/><text x="16" y="46" font-size="15" font-weight="800" fill="#eef0ff" text-anchor="start" font-family="Manrope,sans-serif">Café &amp; Restaurant</text><rect x="12" y="56" width="140" height="132" rx="10" fill="url(#g2)" opacity="1"/><circle cx="82" cy="126" r="40" fill="#fff" opacity=".9"/><circle cx="82" cy="126" r="27" fill="#8a4b2a"/><text x="166" y="76" font-size="12" font-weight="800" fill="#eef0ff" text-anchor="start" font-family="Manrope,sans-serif">Menu du jour</text><rect x="166" y="83" width="140" height="3" rx="2" fill="#ffd23f" opacity="0.5"/><text x="166" y="108" font-size="12" font-weight="800" fill="#eef0ff" text-anchor="start" font-family="Manrope,sans-serif">Boissons</text><rect x="166" y="115" width="140" height="3" rx="2" fill="#ffd23f" opacity="0.5"/><text x="166" y="140" font-size="12" font-weight="800" fill="#eef0ff" text-anchor="start" font-family="Manrope,sans-serif">Desserts</text><rect x="166" y="147" width="140" height="3" rx="2" fill="#ffd23f" opacity="0.5"/><text x="166" y="172" font-size="12" font-weight="800" fill="#eef0ff" text-anchor="start" font-family="Manrope,sans-serif">Réserver</text><rect x="166" y="179" width="140" height="3" rx="2" fill="#ffd23f" opacity="0.5"/></svg><h3 data-en="Restaurant and café">Restaurant et café</h3><p data-en="Your menu, photos, hours and address.">Votre menu, vos photos, vos horaires et votre adresse.</p></article><article><svg class="shot" viewBox="0 0 320 200" role="img" aria-label="Exemple : Catalogue de boutique"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2ee6ff"/><stop offset="1" stop-color="#3ddc97"/></linearGradient></defs><rect x="0" y="0" width="320" height="200" rx="10" fill="#0c0f2b" opacity="1"/><rect x="0" y="0" width="320" height="22" rx="0" fill="#1b1f4a" opacity="1"/><circle cx="12" cy="11" r="3.5" fill="#ff4fa3"/><circle cx="24" cy="11" r="3.5" fill="#ffd23f"/><circle cx="36" cy="11" r="3.5" fill="#2ee6ff"/><text x="16" y="44" font-size="14" font-weight="800" fill="#eef0ff" text-anchor="start" font-family="Manrope,sans-serif">Ma boutique</text><rect x="12" y="54" width="94" height="62" rx="8" fill="#1b1f4a" opacity="1"/><rect x="20" y="62" width="78" height="32" rx="6" fill="url(#g3)" opacity="1"/><rect x="20" y="100" width="60" height="6" rx="3" fill="#a9aede" opacity="0.6"/><rect x="20" y="112" width="42" height="6" rx="3" fill="#a9aede" opacity="0.35"/><rect x="113" y="54" width="94" height="62" rx="8" fill="#1b1f4a" opacity="1"/><rect x="121" y="62" width="78" height="32" rx="6" fill="url(#g3)" opacity="0.6"/><rect x="121" y="100" width="60" height="6" rx="3" fill="#a9aede" opacity="0.6"/><rect x="121" y="112" width="42" height="6" rx="3" fill="#a9aede" opacity="0.35"/><rect x="214" y="54" width="94" height="62" rx="8" fill="#1b1f4a" opacity="1"/><rect x="222" y="62" width="78" height="32" rx="6" fill="url(#g3)" opacity="1"/><rect x="222" y="100" width="60" height="6" rx="3" fill="#a9aede" opacity="0.6"/><rect x="222" y="112" width="42" height="6" rx="3" fill="#a9aede" opacity="0.35"/><rect x="12" y="122" width="94" height="62" rx="8" fill="#1b1f4a" opacity="1"/><rect x="20" y="130" width="78" height="32" rx="6" fill="url(#g3)" opacity="0.6"/><rect x="20" y="168" width="60" height="6" rx="3" fill="#a9aede" opacity="0.6"/><rect x="20" y="180" width="42" height="6" rx="3" fill="#a9aede" opacity="0.35"/><rect x="113" y="122" width="94" height="62" rx="8" fill="#1b1f4a" opacity="1"/><rect x="121" y="130" width="78" height="32" rx="6" fill="url(#g3)" opacity="1"/><rect x="121" y="168" width="60" height="6" rx="3" fill="#a9aede" opacity="0.6"/><rect x="121" y="180" width="42" height="6" rx="3" fill="#a9aede" opacity="0.35"/><rect x="214" y="122" width="94" height="62" rx="8" fill="#1b1f4a" opacity="1"/><rect x="222" y="130" width="78" height="32" rx="6" fill="url(#g3)" opacity="0.6"/><rect x="222" y="168" width="60" height="6" rx="3" fill="#a9aede" opacity="0.6"/><rect x="222" y="180" width="42" height="6" rx="3" fill="#a9aede" opacity="0.35"/></svg><h3 data-en="Shop catalogue">Catalogue de boutique</h3><p data-en="Show your products, customers write to order.">Montrez vos produits, les clients vous écrivent pour commander.</p></article><article><svg class="shot" viewBox="0 0 320 200" role="img" aria-label="Exemple : Portfolio personnel"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff4fa3"/><stop offset="1" stop-color="#8b6bff"/></linearGradient></defs><rect x="0" y="0" width="320" height="200" rx="10" fill="#0c0f2b" opacity="1"/><rect x="0" y="0" width="320" height="22" rx="0" fill="#1b1f4a" opacity="1"/><circle cx="12" cy="11" r="3.5" fill="#ff4fa3"/><circle cx="24" cy="11" r="3.5" fill="#ffd23f"/><circle cx="36" cy="11" r="3.5" fill="#2ee6ff"/><circle cx="60" cy="78" r="34" fill="url(#g4)"/><text x="108" y="72" font-size="18" font-weight="800" fill="#eef0ff" text-anchor="start" font-family="Manrope,sans-serif">Votre nom</text><rect x="108" y="84" width="160" height="6" rx="3" fill="#a9aede" opacity="0.6"/><rect x="108" y="96" width="112" height="6" rx="3" fill="#a9aede" opacity="0.35"/><rect x="12" y="126" width="94" height="62" rx="8" fill="url(#g4)" opacity="1.0"/><rect x="113" y="126" width="94" height="62" rx="8" fill="url(#g4)" opacity="0.75"/><rect x="214" y="126" width="94" height="62" rx="8" fill="url(#g4)" opacity="0.5"/></svg><h3 data-en="Personal portfolio">Portfolio personnel</h3><p data-en="For artists, photographers and freelancers.">Pour artistes, photographes et indépendants.</p></article><article><svg class="shot" viewBox="0 0 320 200" role="img" aria-label="Exemple : Événement et invitation"><defs><linearGradient id="g5" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd23f"/><stop offset="1" stop-color="#8b6bff"/></linearGradient></defs><rect x="0" y="0" width="320" height="200" rx="10" fill="#0c0f2b" opacity="1"/><rect x="0" y="0" width="320" height="22" rx="0" fill="#1b1f4a" opacity="1"/><circle cx="12" cy="11" r="3.5" fill="#ff4fa3"/><circle cx="24" cy="11" r="3.5" fill="#ffd23f"/><circle cx="36" cy="11" r="3.5" fill="#2ee6ff"/><rect x="40" y="34" width="240" height="154" rx="12" fill="url(#g5)" opacity="1"/><rect x="48" y="42" width="224" height="138" rx="8" fill="#0c0f2b" opacity="1"/><text x="160" y="74" font-size="17" font-weight="800" fill="#ffd23f" text-anchor="middle" font-family="Manrope,sans-serif">Vous êtes invités</text><text x="160" y="96" font-size="11" font-weight="600" fill="#eef0ff" text-anchor="middle" font-family="Manrope,sans-serif">Mariage · Fête · Conférence</text><rect x="72" y="110" width="52" height="32" rx="6" fill="#1b1f4a" opacity="1"/><text x="98" y="130" font-size="10" font-weight="800" fill="#fff" text-anchor="middle" font-family="Manrope,sans-serif">Date</text><rect x="134" y="110" width="52" height="32" rx="6" fill="#1b1f4a" opacity="1"/><text x="160" y="130" font-size="10" font-weight="800" fill="#fff" text-anchor="middle" font-family="Manrope,sans-serif">Lieu</text><rect x="196" y="110" width="52" height="32" rx="6" fill="#1b1f4a" opacity="1"/><text x="222" y="130" font-size="10" font-weight="800" fill="#fff" text-anchor="middle" font-family="Manrope,sans-serif">Infos</text><rect x="112" y="152" width="96" height="20" rx="6" fill="url(#g5)" opacity="1"/><text x="160" y="166" font-size="10" font-weight="800" fill="#080a1f" text-anchor="middle" font-family="Manrope,sans-serif">Confirmer</text></svg><h3 data-en="Event and invitation">Événement et invitation</h3><p data-en="Wedding, party or conference with all the details.">Mariage, fête ou conférence avec toutes les infos.</p></article><article><svg class="shot" viewBox="0 0 320 200" role="img" aria-label="Exemple : École et association"><defs><linearGradient id="g6" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3ddc97"/><stop offset="1" stop-color="#2ee6ff"/></linearGradient></defs><rect x="0" y="0" width="320" height="200" rx="10" fill="#0c0f2b" opacity="1"/><rect x="0" y="0" width="320" height="22" rx="0" fill="#1b1f4a" opacity="1"/><circle cx="12" cy="11" r="3.5" fill="#ff4fa3"/><circle cx="24" cy="11" r="3.5" fill="#ffd23f"/><circle cx="36" cy="11" r="3.5" fill="#2ee6ff"/><rect x="12" y="32" width="296" height="44" rx="8" fill="url(#g6)" opacity="1"/><text x="24" y="60" font-size="15" font-weight="800" fill="#080a1f" text-anchor="start" font-family="Manrope,sans-serif">École · Association</text><path d="M30 130 L90 96 L150 130 Z" fill="#ffd23f"/><rect x="42" y="128" width="96" height="52" rx="4" fill="url(#g6)" opacity="1"/><rect x="80" y="150" width="20" height="30" rx="2" fill="#080a1f" opacity="1"/><rect x="166" y="88" width="142" height="28" rx="6" fill="#1b1f4a" opacity="1"/><text x="178" y="106" font-size="11" font-weight="800" fill="#eef0ff" text-anchor="start" font-family="Manrope,sans-serif">Actualités</text><rect x="166" y="122" width="142" height="28" rx="6" fill="#1b1f4a" opacity="1"/><text x="178" y="140" font-size="11" font-weight="800" fill="#eef0ff" text-anchor="start" font-family="Manrope,sans-serif">Programmes</text><rect x="166" y="156" width="142" height="28" rx="6" fill="#1b1f4a" opacity="1"/><text x="178" y="174" font-size="11" font-weight="800" fill="#eef0ff" text-anchor="start" font-family="Manrope,sans-serif">Inscriptions</text></svg><h3 data-en="School and association">École et association</h3><p data-en="News, programmes and useful information.">Actualités, programmes et informations utiles.</p></article></div>
+</div></section>
+<div class="streak"></div>
+
+<section id="process"><div class="wrap">
+  <div class="head"><h2 data-en="How we work">Comment nous travaillons</h2></div>
+  <ol class="timeline" id="timeline"><span id="fill"></span>
+    <li><b><em>01</em><span data-en="Discovery">Découverte</span></b><span data-en="Understanding what you need.">Comprendre votre besoin.</span></li>
+    <li><b><em>02</em><span data-en="Planning">Planification</span></b><span data-en="Defining the structure and direction. You receive the price and pay before creation starts.">Définir la structure et la direction. Vous recevez le prix et payez avant le début de la création.</span></li>
+    <li><b><em>03</em>Design</b><span data-en="Creating the visual experience.">Créer le style visuel.</span></li>
+    <li><b><em>04</em><span data-en="Development">Développement</span></b><span data-en="Building the website.">Construire le site.</span></li>
+    <li><b><em>05</em><span data-en="Delivery">Livraison</span></b><span data-en="Testing and delivering the finished website.">Tester puis livrer le site terminé.</span></li>
+  </ol>
+</div></section>
+<div class="streak"></div>
+
+<section id="tools"><div class="wrap">
+  <div class="head"><h2 data-en="Technologies">Technologies</h2><p class="lead" data-en="What this very website is made of.">Ce avec quoi ce site est fait.</p></div>
+  <div class="grid">
+    <div class="card"><h3>HTML</h3><p data-en="The structure of each page.">La structure des pages.</p></div>
+    <div class="card"><h3>CSS</h3><p data-en="The style, animations and screen sizes.">Le style, les animations et les écrans.</p></div>
+    <div class="card"><h3>JavaScript</h3><p data-en="The interactions.">Les interactions.</p></div>
+  </div>
+  <div class="head" style="margin:56px 0 20px"><h2 data-en="Payment">Paiement</h2><p class="lead" data-en="Payment is made before the website is created, in one of two ways only.">Le paiement se fait avant la création du site, de deux façons uniquement.</p></div>
+  <div class="grid"><div class="card"><h3>Cash</h3><p data-en="In person.">En main propre.</p></div><div class="card"><h3>Lumicash</h3><p data-en="Mobile money.">Paiement mobile.</p></div></div>
+</div></section>
+<div class="streak"></div>
+
+<section id="contact"><div class="wrap contact">
+  <div>
+    <h2 data-en="Have an idea? <span class='grad'>Let's make it real.</span>">Une idée ? <span class="grad">Rendons-la réelle.</span></h2>
+    <p class="lead" data-en="Describe your website. You will get a reply with a price.">Décrivez votre site. Vous recevrez une réponse avec un prix.</p>
+    <span class="coord">WhatsApp<a href="https://wa.me/25766486303" target="_blank" rel="noopener">+257 66 48 63 03</a></span>
+    <span class="coord">Email<strong>lonemonarque1er@gmail.com</strong></span>
+  </div>
+  <form id="form" class="card" novalidate>
+    <label for="nom" data-en="Your name">Votre nom</label><input id="nom" autocomplete="name">
+    <label for="type" data-en="Type of website">Type de site</label><select id="type"></select>
+    <label for="desc" data-en="Describe your project">Décrivez votre projet</label><textarea id="desc" rows="5"></textarea>
+    <div class="row"><a class="btn pri" id="wa" target="_blank" rel="noopener" data-en="Open in WhatsApp">Ouvrir dans WhatsApp</a><a class="btn" id="gmail" target="_blank" rel="noopener" data-en="Open in Gmail">Ouvrir dans Gmail</a><button class="btn" id="copy" type="button" data-en="Copy">Copier</button></div>
+    <p class="note" data-en="Nothing is sent automatically. Your message opens ready, then you press Send.">Rien n'est envoyé automatiquement. Votre message s'ouvre tout prêt, puis vous appuyez sur Envoyer.</p>
+    <p id="status" role="status"></p>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span class="logo">TEMPEST <b>WEB</b></span>
+  <nav aria-label="Footer"><a href="#home" data-en="Home">Accueil</a><a href="#about" data-en="About">À propos</a><a href="#services">Services</a><a href="#projects" data-en="Projects">Projets</a><a href="#process" data-en="Process">Étapes</a><a href="#contact">Contact</a></nav>
+  <p>+257 66 48 63 03 · lonemonarque1er@gmail.com</p>
+  <p>© <span id="year">2026</span> Tempest Web</p>
+  <button class="chip" id="toggleBot" type="button" style="margin-top:14px"></button>
+</div></footer>
+
+<div id="bot" class="allowed">
+  <p id="bubble" hidden></p>
+  <button class="body" type="button" aria-label="Robot Tempest"><svg viewBox="0 0 100 120">
+    <g id="head"><path d="M50 8v12" stroke="#38BDF8" stroke-width="3"/><circle cx="50" cy="7" r="5" fill="#38BDF8"/><rect x="16" y="18" width="68" height="46" rx="18" fill="#1e293b" stroke="#64748b" stroke-width="2"/><rect x="24" y="28" width="52" height="26" rx="12" fill="#080B12"/><g class="eyes" fill="#38BDF8"><rect x="34" y="35" width="10" height="11" rx="5"/><rect x="56" y="35" width="10" height="11" rx="5"/></g></g>
+    <rect x="30" y="68" width="40" height="34" rx="14" fill="#1e293b" stroke="#64748b" stroke-width="2"/><circle cx="50" cy="83" r="6" fill="#2563EB"/>
+    <path id="armL" class="arm" d="M28 74Q16 80 16 94" fill="none" stroke="#64748b" stroke-width="7" stroke-linecap="round"/><path id="armR" class="arm" d="M72 74Q84 80 84 94" fill="none" stroke="#64748b" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="50" cy="112" rx="18" ry="4" fill="#38BDF8" opacity=".35"/>
+  </svg></button>
+  <button class="chip" id="hide" type="button" aria-label="Masquer le robot">✕</button>
+</div>
+
+<script>
+const $ = id => document.getElementById(id), all = q => [...document.querySelectorAll(q)];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lang = 'fr';
+const S = [
+ ['M6 14h36v26H6zM17 14V8h14v6M6 24h36',"Site d'entreprise","Business website","Présentez votre activité et recevez des demandes.","Present your business and receive requests."],
+ ['M8 42V8h20v34M28 20h12v22M4 42h40M14 16h8M14 24h8M14 32h8',"Site institutionnel","Corporate website","Plusieurs pages pour une société ou une organisation.","Several pages for a company or organisation."],
+ ['M6 10h36v28H6zM6 30l10-9 9 8 7-6 10 9M31 17h3',"Portfolio","Portfolio website","Vos réalisations mises en valeur.","Show your work at its best."],
+ ['M14 6v36M9 6v10a5 5 0 0010 0V6M34 42V6c-6 3-8 10-8 18h8',"Restaurant","Restaurant website","Menu, photos, horaires et adresse.","Menu, photos, opening hours and address."],
+ ['M10 16h28l-3 26H13zM17 18v-6a7 7 0 0114 0v6',"Boutique en ligne","Online shop","Catalogue de produits avec commande par WhatsApp.","Product catalogue with ordering on WhatsApp."],
+ ['M24 5l5 13 14 1-11 9 4 14-12-8-12 8 4-14-11-9 14-1z',"Page d'atterrissage","Landing page","Une page pour lancer une offre ou un événement.","One page to launch an offer or event."],
+ ['M5 9h28v22H5zM12 39h14M19 31v8M36 19h8v22h-8z',"Design responsive","Responsive design","Un site agréable sur tous les écrans.","A comfortable site on every screen."],
+ ['M39 18a16 16 0 10 1 10M40 8v11H29',"Refonte de site","Website redesign","Donnez une nouvelle vie à votre site actuel.","Give your current website a new life."]];
+function render(){
+  const i = lang === 'en' ? 1 : 0;
+  $('cards').innerHTML = S.map(s => `<article class="card"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="${s[0]}"/></svg><h3>${s[1+i]}</h3><p>${s[3+i]}</p></article>`).join('');
+  const k = $('type').selectedIndex;
+  $('type').innerHTML = [...S.map(s => s[1+i]), i ? 'Other idea' : 'Autre idée'].map(t => `<option>${t}</option>`).join('');
+  $('type').selectedIndex = Math.max(k, 0);
+  all('[data-en]').forEach(e => { e.dataset.fr ??= e.innerHTML; e.innerHTML = i ? e.dataset.en : e.dataset.fr; });
+  document.documentElement.lang = lang; $('lang').textContent = i ? 'FR' : 'EN';
+  botLabel(); update();
+}
+const message = () => lang === 'en'
+  ? `Hello Tempest Web,\n\nName: ${$('nom').value}\nWebsite type: ${$('type').value}\nMy project: ${$('desc').value}`
+  : `Bonjour Tempest Web,\n\nNom : ${$('nom').value}\nType de site : ${$('type').value}\nMon projet : ${$('desc').value}`;
+function update(){
+  const m = encodeURIComponent(message());
+  $('wa').href = 'https://wa.me/25766486303?text=' + m;
+  $('gmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=lonemonarque1er@gmail.com&su=' + encodeURIComponent('Tempest Web') + '&body=' + m;
+}
+const say = (fr, en) => $('status').textContent = lang === 'en' ? en : fr;
+$('form').addEventListener('input', () => { update(); $('status').textContent = ''; });
+$('form').addEventListener('submit', e => e.preventDefault());
+['wa','gmail'].forEach(id => $(id).addEventListener('click', e => {
+  const empty = ['nom','desc'].find(f => !$(f).value.trim());
+  if (empty) { e.preventDefault(); $(empty).focus(); say("Ajoutez votre nom et décrivez votre projet.", "Please add your name and describe your project."); }
+  else say("Message préparé. Appuyez sur Envoyer dans l'application.", "Message ready. Press Send in the app.");
+}));
+$('copy').onclick = () => {
+  const fail = () => say("Copie impossible ici. Utilisez WhatsApp ou Gmail.", "Copy is not available here. Use WhatsApp or Gmail.");
+  navigator.clipboard ? navigator.clipboard.writeText(message()).then(() => say("Message copié.", "Message copied."), fail) : fail();
+};
+
+$('burger').onclick = () => $('burger').setAttribute('aria-expanded', $('menu').classList.toggle('open'));
+$('menu').onclick = e => { if (e.target.tagName === 'A') { $('menu').classList.remove('open'); $('burger').setAttribute('aria-expanded', false); } };
+$('lang').onclick = () => { lang = lang === 'fr' ? 'en' : 'fr'; render(); };
+$('year').textContent = new Date().getFullYear();
+
+/* robot */
+let off = false; try { off = localStorage.getItem('tw-bot') === 'off'; } catch {}
+const bot = $('bot'), said = new Set();
+const LINES = {home:["Bienvenue chez Tempest Web.","Welcome to Tempest Web."],projects:["Regardez ce projet.","Take a look at this project."],process:["Créons quelque chose d'extraordinaire.","Let's build something extraordinary."],contact:["Vous avez un projet en tête ?","Have a project in mind?"]};
+let ready = false, current = 'home', timer;
+function botLabel(){
+  $('toggleBot').textContent = off ? (lang === 'en' ? 'Show the robot' : 'Afficher le robot') : (lang === 'en' ? 'Hide the robot' : 'Masquer le robot');
+  bot.classList.toggle('allowed', !off); $('mini').style.visibility = off ? 'hidden' : '';
+  document.body.classList.toggle('lane', !off);
+}
+function speak(id, again){
+  if (off || !ready || !LINES[id] || (!again && (said.has(id) || innerWidth <= 860))) return;
+  said.add(id);
+  const t = LINES[id][lang === 'en' ? 1 : 0], el = innerWidth > 860 ? $('bubble') : $('mbubble');
+  $('bubble').hidden = $('mbubble').hidden = true;
+  el.textContent = t; el.hidden = false; clearTimeout(timer); timer = setTimeout(() => el.hidden = true, 3500);
+}
+function setOff(v){ off = v; try { localStorage.setItem('tw-bot', v ? 'off' : 'on'); } catch {} $('bubble').hidden = $('mbubble').hidden = true; botLabel(); }
+$('hide').onclick = () => setOff(true);
+$('toggleBot').onclick = () => setOff(!off);
+bot.querySelector('.body').onclick = $('mini').onclick = () => speak(LINES[current] ? current : 'home', true);
+setTimeout(() => { ready = true; bot.classList.add('here'); speak(current); }, 2500);
+
+/* défilement */
+const sections = all('#home, main section'), steps = all('.timeline li');
+let waiting = false;
+function onScroll(){
+  waiting = false;
+  $('top').classList.toggle('small', scrollY > 40);
+  const max = document.documentElement.scrollHeight - innerHeight, p = max ? scrollY / max : 0;
+  bot.style.top = 90 + p * Math.max(innerHeight - 250, 0) + 'px';
+  let now = 'home'; sections.forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .45) now = s.id; });
+  if (now !== current) {
+    current = now; speak(now);
+    bot.dataset.pose = now === 'projects' ? 'point' : now === 'contact' ? 'wave' : '';
+    bot.querySelector('.eyes').style.translate = now === 'home' ? '0' : '-4px 0';
+  }
+  all('#menu a').forEach(a => a.classList.toggle('on', a.hash === '#' + current));
+  const t = $('timeline').getBoundingClientRect(), mark = innerHeight * .65;
+  $('fill').style.height = Math.min(Math.max(mark - t.top, 0), t.height) + 'px';
+  steps.forEach(li => li.classList.toggle('lit', li.getBoundingClientRect().top < mark));
+  if (!calm) all('.orb').forEach(o => o.style.marginTop = scrollY * .15 + 'px');
+}
+addEventListener('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(onScroll); } }, {passive:true});
+addEventListener('resize', onScroll);
+addEventListener('pointermove', e => $('glow').style.transform = `translate(${e.clientX}px,${e.clientY}px)`, {passive:true});
+
+render(); onScroll();
+if (!calm && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); e.target.addEventListener('animationend', () => e.target.classList.remove('in'), {once:true}); } }), {threshold:.12});
+  all('.head,.about>*,#cards>*,.timeline li,.contact>*').forEach(el => io.observe(el));
+}
+
+/* code en arrière-plan */
+const cv = $('rain'), x = cv.getContext('2d');
+let drops = [], w = 0;
+function size(){ const n = innerWidth !== w; w = innerWidth; cv.width = w; cv.height = innerHeight; if (n) drops = Array.from({length: Math.ceil(w/26)}, () => Math.random()*innerHeight); }
+function rain(){
+  if (document.hidden) return;
+  x.clearRect(0,0,cv.width,cv.height); x.font = '14px monospace';
+  drops.forEach((y,i) => {
+    for (let t = 0; t < 7; t++) { x.globalAlpha = 1 - t/7; x.fillStyle = i%3 ? '#38BDF8' : '#2563EB'; x.fillText('01<>{}/;'[(i*3+t+(y/18|0))%8], i*26, y - t*18); }
+    drops[i] = y > cv.height + 130 ? 0 : y + 18;
+  });
+}
+addEventListener('resize', size); size(); rain();
+if (!calm) setInterval(rain, 120);
+</script>
+</body></html>
